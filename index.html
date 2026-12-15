@@ -542,7 +542,7 @@ body.m #m-hero{display:block;background:var(--card);border-radius:var(--radius);
 .mh-stats b{display:block;font-size:19px;font-weight:700;margin-top:2px;color:var(--text);}
 
 /* Tab bar + plus */
-body.m #m-tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:90;
+body.m #m-tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:90;
   padding:7px 0 calc(env(safe-area-inset-bottom) + 6px);background:color-mix(in srgb,var(--card) 86%,transparent);
   -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border-top:1px solid var(--border);}
 #m-tabbar button{border:none;background:none;color:var(--text-2);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:3px 0;cursor:pointer;min-height:44px;}
@@ -660,10 +660,146 @@ body.m-hadid #m-tabbar button:nth-child(-n+2){order:1;}
 body.m-hadid #m-tabbar button:nth-child(n+3){order:3;}
 body.m-hadid #m-tabbar .m-plus{display:flex;order:2;width:52px;height:52px;border:1.5px solid var(--text);color:var(--text);border-radius:40% 60% 45% 55% / 55% 45% 60% 40%;}
 body.m-bold #m-fab{display:none;}
+body.m-bold #m-tabbar button{width:44px;}
 body.m-bold #m-tabbar button.active{width:auto;padding:0 18px;border-radius:24px;background:var(--text);color:var(--bg);font-size:14px;font-weight:700;}
 body.m-bold #m-tabbar button.active span{display:inline;}
 body.m-bold #m-tabbar .m-plus{display:flex;background:var(--cyan);color:var(--on-accent);border-radius:24px;}
 body.m-bold .panel{border-radius:26px;}
+/* ── NEW-DAY BANNER ── */
+.nd-banner{position:relative;background:var(--card);border:1px solid var(--border-hi);border-radius:var(--radius);padding:12px 44px 12px 14px;margin-bottom:12px;animation:fadeIn .3s ease;}
+.nd-row{display:flex;gap:12px;align-items:center;}
+.nd-row + .nd-row{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.nd-row b{display:block;font-size:14px;font-weight:700;color:var(--text);}
+.nd-row span{display:block;font-size:12px;color:var(--text-2);margin-top:1px;}
+.nd-ico{width:34px;height:34px;border-radius:17px;flex-shrink:0;display:flex !important;align-items:center;justify-content:center;margin:0 !important;}
+.nd-ico.ok{background:var(--green-dim);color:var(--green);} .nd-ico.warn{background:var(--yellow-dim);color:var(--yellow);}
+.nd-close{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:32px !important;border-radius:16px;border:none;background:transparent;color:var(--text-2);font-size:13px;cursor:pointer;}
+
+/* ── AI STATUS LIGHT ── */
+#m-ai-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:16px;border:none;background:var(--card);color:var(--green);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:32px;}
+#m-ai-chip .dot{width:7px;height:7px;border-radius:4px;background:currentColor;box-shadow:0 0 6px currentColor;flex-shrink:0;}
+#m-ai-chip[data-state="busy"]{color:#64d2ff;} #m-ai-chip[data-state="busy"] .dot{animation:pulse .9s infinite;}
+#m-ai-chip[data-state="limit"]{color:var(--yellow);} #m-ai-chip[data-state="error"]{color:var(--red);}
+#m-ai-chip[data-state="off"]{color:var(--text-2);} #m-ai-chip[data-state="off"] .dot{background:var(--text-3);box-shadow:none;}
+body.m-wright #m-ai-chip{border-radius:0;border:1.5px solid var(--border-hi);color:var(--text);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--m-display) !important;}
+body.m-wright #m-ai-chip[data-state="ready"] .dot{background:var(--green);box-shadow:none;}
+body.m-hadid #m-ai-chip{border-radius:16px 16px 16px 5px;border:1px solid var(--border-hi);background:transparent;}
+body.m-health #m-ai-chip[data-state="ready"]{color:#1d6b33;} body.m-health #m-ai-chip .dot{box-shadow:none;}
+body.m-bold #m-ai-chip{background:var(--card);}
+@media (max-width:400px){ #m-ai-label{max-width:92px;overflow:hidden;text-overflow:ellipsis;} }
+
+/* ── REVIEW TAB ── */
+.rv-seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--surface);border:1px solid var(--border);margin-bottom:14px;}
+.rv-seg button{flex:1;padding:8px 0;border:none;border-radius:8px;background:transparent;color:var(--text-2);font-size:14px;font-weight:600;cursor:pointer;min-height:36px;}
+.rv-seg button.active{background:var(--card-hi);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18);}
+.rv-hero{position:relative;overflow:hidden;display:block;width:100%;text-align:left;border:none;border-radius:calc(var(--radius) + 6px);padding:22px;cursor:pointer;font-family:inherit;}
+.rv-hero-ring{position:absolute;right:-60px;top:-50px;}
+.rv-hero-k{display:block;font-size:13px;font-weight:800;letter-spacing:.3px;}
+.rv-hero-t{display:block;font-size:30px;font-weight:900;letter-spacing:-.8px;line-height:1.05;margin-top:8px;}
+.rv-hero-s{display:block;font-size:15px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums;}
+.rv-play{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border-radius:22px;font-size:15px;font-weight:700;}
+.rv-empty{background:var(--card);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:6px;}
+.rv-empty b{font-size:17px;color:var(--text);} .rv-empty span{font-size:13px;color:var(--text-2);}
+.rv-empty .btn-add{margin-top:10px;align-self:flex-start;padding:10px 16px;}
+#rv-earlier-label{font-size:13px;font-weight:600;color:var(--text-2);margin:22px 4px 8px;letter-spacing:.3px;}
+.rv-list{background:var(--card);border-radius:var(--radius);overflow:hidden;}
+.rv-item{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border:none;background:transparent;color:var(--text-3);text-align:left;cursor:pointer;min-height:60px;font-family:inherit;}
+.rv-item + .rv-item{border-top:1px solid var(--border);}
+.rv-badge{width:42px;height:42px;border-radius:12px;background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.rv-item-txt{flex:1;min-width:0;} .rv-item-txt b{display:block;font-size:16px;font-weight:600;color:var(--text);} .rv-item-txt span{display:block;font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums;}
+.rv-none{padding:16px;font-size:13px;color:var(--text-2);}
+.rv-note{font-size:12px;color:var(--text-2);line-height:1.5;margin:14px 4px 0;}
+body.m #tab-review{padding-bottom:64px;}
+body.m-wright .rv-hero,body.m-wright .rv-list,body.m-wright .rv-empty{border-radius:0;border:1.5px solid var(--border-hi);}
+body.m-hadid .rv-hero{border-radius:44px 10px 44px 10px;} body.m-hadid .rv-list{border-radius:28px 8px 28px 8px;}
+
+/* ── STORY VIEWER ── */
+#rv-viewer{position:fixed;inset:0;z-index:400;display:none;background:#000;justify-content:center;}
+#rv-viewer.open{display:flex;}
+.st-card{width:100%;max-width:560px;height:100%;box-sizing:border-box;overflow-y:auto;background:var(--st-bg);color:var(--st-fg);
+  padding:calc(env(safe-area-inset-top) + 14px) 22px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;cursor:pointer;}
+.st-segs{display:flex;gap:4px;} .st-segs span{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.3;} .st-segs span.on{opacity:1;}
+.st-top{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;font-weight:700;opacity:.85;}
+.st-x{width:36px;height:36px;min-height:36px !important;border-radius:18px;border:none;background:rgba(127,127,127,.18);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.st-body{margin-top:28px;}
+.st-k{font-size:15px;font-weight:700;opacity:.8;letter-spacing:.2px;}
+.st-h1{font-size:30px;font-weight:900;letter-spacing:-.8px;line-height:1.1;margin-top:6px;}
+.st-h1.big{font-size:40px;letter-spacing:-1.3px;line-height:1.03;}
+.st-h1 .hl{color:var(--st-hl);}
+.st-mega{font-size:136px;font-weight:900;letter-spacing:-8px;line-height:.92;margin-top:10px;font-variant-numeric:tabular-nums;}
+.st-mega small{font-size:52px;letter-spacing:-2px;}
+.st-mega.sm{font-size:84px;letter-spacing:-5px;} .st-mega.sm small{font-size:32px;letter-spacing:-1px;}
+.st-cover .st-k{margin-top:40px;font-size:22px;opacity:1;}
+.st-lead{font-size:20px;font-weight:700;line-height:1.3;margin-top:16px;}
+.st-lead.small{font-size:16px;font-weight:600;line-height:1.45;opacity:.9;margin-top:10px;}
+.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px;}
+.st-tiles.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.st-tiles > div{background:rgba(127,127,127,.16);border-radius:18px;padding:14px 16px;}
+.st-tiles > div.wide{grid-column:span 2;}
+.st-tiles > div.hero{background:var(--st-fg);color:var(--st-bg);border-radius:22px;}
+.st-tiles span{display:block;font-size:13px;font-weight:700;opacity:.8;}
+.st-tiles b{display:block;font-size:24px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
+.st-tiles b small{font-size:13px;}
+.st-tiles b.mega{font-size:72px;letter-spacing:-4px;line-height:1;}
+.st-tiles small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px;}
+.st-bars{position:relative;display:flex;gap:8px;align-items:flex-end;margin-top:28px;}
+.st-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;}
+.st-bar i{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;}
+.st-bar span{width:100%;border-radius:10px;background:currentColor;}
+.st-bar.over span{background:repeating-linear-gradient(135deg,var(--st-hl) 0 7px,transparent 7px 11px);box-shadow:inset 0 0 0 2.5px var(--st-hl);}
+#rv-viewer[data-hlsame="1"] .st-h1 .hl{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;}
+.st-bar.miss span{background:transparent;border:2px dashed currentColor;box-sizing:border-box;opacity:.5;}
+.st-bar em{font-style:normal;font-size:14px;font-weight:700;height:20px;}
+.st-tdee{position:absolute;left:0;right:0;border-top:2px dashed currentColor;opacity:.75;pointer-events:none;}
+.st-tdee b{position:absolute;right:0;top:-18px;font-size:11px;font-weight:700;}
+.st-foot{font-size:14px;font-weight:600;margin-top:14px;opacity:.85;}
+.st-list{margin-top:24px;}
+.st-list-h{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.4px;opacity:.75;padding-bottom:4px;}
+.st-li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(127,127,127,.3);}
+.st-li b{font-size:28px;font-weight:900;width:26px;} .st-li span{flex:1;font-size:17px;font-weight:700;min-width:0;overflow-wrap:anywhere;}
+.st-li em{font-style:normal;font-size:14px;font-weight:700;opacity:.75;} .st-li strong{font-size:16px;font-weight:800;width:60px;text-align:right;font-variant-numeric:tabular-nums;}
+.st-callout{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--st-fg);color:var(--st-bg);font-size:15px;font-weight:700;line-height:1.4;}
+.st-chips{display:flex;gap:6px;margin-top:10px;}
+.st-chip{flex:1;height:44px;border-radius:12px;border:2px solid currentColor;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+.st-chip.on{background:var(--st-fg);color:var(--st-bg);border-color:var(--st-fg);}
+.st-chip.miss{border-style:dashed;opacity:.45;}
+.st-heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px;}
+.st-heat em{font-style:normal;text-align:center;font-size:11px;font-weight:700;opacity:.7;}
+.hm{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  background:color-mix(in srgb,var(--st-accent) calc(var(--lvl,1) * 100%),transparent);color:var(--st-on-accent);}
+.hm.over{background:var(--yellow);color:#111;} .hm.miss{background:transparent;border:1.5px dashed currentColor;color:inherit;opacity:.55;box-sizing:border-box;}
+.st-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;font-weight:600;opacity:.9;}
+.st-legend span{display:flex;align-items:center;gap:6px;} .st-legend .hm{width:12px;height:12px;border-radius:3px;aspect-ratio:auto;}
+.st-tl{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+.st-tl-i{display:flex;gap:14px;align-items:flex-start;}
+.st-tl-i > i{width:12px;height:12px;border-radius:6px;background:currentColor;margin-top:4px;flex-shrink:0;}
+.st-tl-i > div{flex:1;min-width:0;} .st-tl-i em{display:block;font-style:normal;font-size:13px;font-weight:700;opacity:.8;font-variant-numeric:tabular-nums;}
+.st-tl-i b{display:block;font-size:17px;font-weight:700;} .st-tl-i .r{flex:none;text-align:right;}
+.st-share{border-radius:28px;background:var(--st-accent);color:var(--st-on-accent);padding:22px;}
+.st-share-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;letter-spacing:.3px;}
+.st-share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-top:18px;}
+.st-share-grid span{display:block;font-size:12px;font-weight:700;opacity:.75;} .st-share-grid b{display:block;font-size:22px;font-weight:900;line-height:1.15;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+.st-ai{margin-top:16px;border-radius:22px;background:var(--card);color:var(--text);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;}
+.st-ai-score{flex-shrink:0;width:48px;height:48px;border-radius:24px;background:var(--st-accent);color:var(--st-on-accent);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;}
+.st-ai em{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--green);} .st-ai p{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.4;}
+.st-ai.muted em{color:var(--text-2);} .st-ai.muted p{color:var(--text-2);font-weight:500;}
+.st-actions{display:flex;gap:10px;margin-top:16px;}
+.st-btn{flex:1;min-height:50px;border-radius:25px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:16px;font-weight:700;cursor:pointer;opacity:.9;}
+.st-btn.solid{background:var(--st-fg);color:var(--st-bg);border-color:var(--st-fg);opacity:1;}
+.st-bottom{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;opacity:.75;}
+body.m-wright .st-card *{border-radius:0 !important;}
+
+/* ── ENCORE (Spotify-inspired) variant of the Fitness layout ── */
+body.m-v-spotify .mh-rings circle:nth-child(3),body.m-v-spotify .mh-rings circle:nth-child(4){stroke:#f573a0;}
+body.m-v-spotify .mh-rings circle:nth-child(5),body.m-v-spotify .mh-rings circle:nth-child(6){stroke:#509bf5;}
+body.m-v-spotify #mh-l-pro{color:#f573a0 !important;} body.m-v-spotify #mh-l-fib{color:#509bf5 !important;}
+body.m-v-spotify #m-title{font-weight:900;letter-spacing:-1.2px;}
+body.m-v-spotify .btn-add,body.m-v-spotify .btn-next,body.m-v-spotify .btn-ai,body.m-v-spotify .meal-tip-btn,body.m-v-spotify .kcal-preset-btn,body.m-v-spotify .rv-seg,body.m-v-spotify .rv-seg button,body.m-v-spotify #m-fab{border-radius:500px !important;}
+body.m-v-spotify .btn-add{font-weight:800;}
+body.m-v-spotify #m-hero,body.m-v-spotify .panel{background:var(--card);}
+body.m-v-spotify #m-tabbar{background:rgba(18,18,18,.92);}
+body.m-v-spotify #m-tabbar button.active{color:#ffffff;}
+body.m-v-spotify #m-fab{color:#000;}
 </style>
 <style id="theme-override"></style>
 </head>
@@ -739,6 +875,7 @@ body.m-bold .panel{border-radius:26px;}
     <span id="m-date"></span>
     <div class="mh-actions">
       <button id="m-score-chip" onclick="mGoProgress()" aria-label="AI progress score"><span id="m-score-val">—</span><span>AI score</span></button>
+      <button id="m-ai-chip" data-state="off" onclick="openSettings()" aria-label="AI status"><span class="dot"></span><span id="m-ai-label">No AI</span></button>
       <button class="m-icon-btn" onclick="openSettings()" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></button>
     </div>
   </div>
@@ -776,6 +913,7 @@ body.m-bold .panel{border-radius:26px;}
   <div id="tab-bar">
     <div class="tab-btn active" onclick="switchTab('today')">Today</div>
     <div class="tab-btn" onclick="switchTab('food')">Food</div>
+    <div class="tab-btn" onclick="switchTab('review')">Review</div>
     <div class="tab-btn" onclick="switchTab('graphs')">Graphs</div>
     <div class="tab-btn" onclick="switchTab('history')">History</div>
   </div>
@@ -817,6 +955,8 @@ body.m-bold .panel{border-radius:26px;}
         <div class="mh-st-pro"><span>Protein</span><b id="mh-pro">0</b></div>
       </div>
     </section>
+
+    <div id="newday-banner" class="nd-banner" style="display:none;" role="status"></div>
 
     <!-- PROGRESS CARD (week / month loss + AI score) -->
     <div class="panel" id="progress-card" style="display:none;">
@@ -1202,6 +1342,19 @@ body.m-bold .panel{border-radius:26px;}
 
   </div><!-- end tab-food -->
 
+  <!-- REVIEW -->
+  <div class="tab-pane" id="tab-review">
+    <div class="rv-seg" role="tablist">
+      <button id="rv-seg-day" onclick="setReviewKind('day')">Day</button>
+      <button id="rv-seg-week" class="active" onclick="setReviewKind('week')">Week</button>
+      <button id="rv-seg-month" onclick="setReviewKind('month')">Month</button>
+    </div>
+    <div id="rv-hero"></div>
+    <div id="rv-earlier-label">EARLIER</div>
+    <div id="rv-list" class="rv-list"></div>
+    <p class="rv-note">Reviews are worked out on your phone from your own logs. AI writes one verdict per finished week or month, once, and it's saved.</p>
+  </div>
+
   <!-- GRAPHS -->
   <div class="tab-pane" id="tab-graphs">
 
@@ -1309,7 +1462,7 @@ body.m-bold .panel{border-radius:26px;}
     <div id="history-no-data" class="no-data" style="display:none;">No history yet.</div>
   </div>
 
-  <div id="footer">CalTrack · v5.0 · Synced to your account · AI keys stay on this device</div>
+  <div id="footer">CalTrack · v5.1 · Synced to your account · AI keys stay on this device</div>
 </div>
 
 <!-- ═══ MODERN UI: background lines (Parametric), tab bar, + button, quick sheet ═══ -->
@@ -1325,6 +1478,7 @@ body.m-bold .panel{border-radius:26px;}
 <nav id="m-tabbar" aria-label="Main">
   <button data-tab="today" class="active" onclick="switchTab('today')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg><span>Today</span></button>
   <button data-tab="food" onclick="switchTab('food')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-2 2-2 6 0 8v10"></path></svg><span>Food</span></button>
+  <button data-tab="review" onclick="switchTab('review')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"></rect><path d="M10 9l5 3-5 3z" fill="currentColor"></path></svg><span>Review</span></button>
   <button data-tab="graphs" onclick="switchTab('graphs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path></svg><span>Trends</span></button>
   <button data-tab="history" onclick="switchTab('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>History</span></button>
   <button class="m-plus" onclick="openQuickSheet()" aria-label="Log food, exercise or weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
@@ -1341,6 +1495,8 @@ body.m-bold .panel{border-radius:26px;}
     <div class="m-sheet-group"><button class="m-sheet-cancel" onclick="closeQuickSheet()">Cancel</button></div>
   </div>
 </div>
+
+<div id="rv-viewer" role="dialog" aria-label="Review story"></div>
 
 <!-- SETTINGS MODAL -->
 <div class="modal-overlay" id="settings-modal">
@@ -1404,6 +1560,7 @@ function freshState() {
     ai: { provider:'none', groqKey:'', geminiKey:'', mistralKey:'', claudeKey:'', geminiModel:DEFAULT_GEMINI_MODEL },
     skin: 'dark',
     food: { love: [], hate: [], goto: [] },
+    reviewAI: {},     // cached AI verdicts per finished review, e.g. {'week:2026-12-07': {score, verdict}}
     progressAI: null, // cached daily AI progress score {date, at, score, headline, comment}
     resetAt: 0   // timestamp of last "Reset My Progress" — lets cloud sync know old history is stale
   };
@@ -1472,22 +1629,27 @@ function loadState() {
     if (s.skin)    state.skin = s.skin;
     if (s.resetAt) state.resetAt = s.resetAt;
     if (s.progressAI) state.progressAI = s.progressAI;
+    if (s.reviewAI)   state.reviewAI   = s.reviewAI;
     if (s.currentDay) {
-      // Keep today's log — and also a day started early with "End Day & Start Tomorrow"
-      if (s.currentDay.date >= todayStr()) {
-        state.currentDay = s.currentDay;
-      } else {
-        const cd = s.currentDay;
-        if ((cd.foods||[]).length > 0 || (cd.exercises||[]).length > 0) archiveDayFromSaved(cd);
-        state.currentDay = { date: todayStr(), weight:null, foods:[], exercises:[] };
-      }
+      // Keep the saved log; ensureToday() in init() moves it to the real date if needed
+      state.currentDay = Object.assign({ foods:[], exercises:[] }, s.currentDay);
     }
   } catch(e) { console.warn('Load failed', e); }
 }
 function archiveDayFromSaved(day) {
   const intake = (day.foods||[]).reduce((s,f)=>s+f.kcal,0);
   const burned = (day.exercises||[]).reduce((s,e)=>s+e.kcal,0);
-  if (state.days.some(d => d.date === day.date)) return; // never archive the same date twice
+  const existing = state.days.find(d => d.date === day.date);
+  if (existing) {   // same date already saved → add these entries to it
+    existing.foods = (existing.foods||[]).concat(day.foods||[]);
+    existing.exercises = (existing.exercises||[]).concat(day.exercises||[]);
+    existing.intake = existing.foods.reduce((s,f)=>s+(+f.kcal||0),0);
+    existing.burned = existing.exercises.reduce((s,e)=>s+(+e.kcal||0),0);
+    existing.net = existing.intake - existing.burned;
+    existing.deficit = (existing.tdee||state.tdee||state.bmr||0) - existing.net;
+    const r2 = countReps(existing.exercises); existing.pushups = r2.pushups; existing.situps = r2.situps; existing.squats = r2.squats;
+    return;
+  }
   const reps = countReps(day.exercises);
   state.days.push({ date:day.date, weight:day.weight||state.profile.weight, foods:day.foods||[], exercises:day.exercises||[],
     intake, burned, net:intake-burned, bmr:state.bmr, tdee:state.tdee,
@@ -1509,6 +1671,7 @@ function init() {
   window.applyTheme       = applyTheme;
   window.saveState        = saveState;
   loadState();
+  if (ensureToday()) saveState(false);
   currentSkin = state.skin || 'dark';
   applyTheme(currentSkin);
   // restore profile collapse state
@@ -1536,6 +1699,7 @@ function init() {
   updateMacros();
   updateAIBadge();
   if (state.profile.weight && state.profile.height && state.profile.age) updateHealthOverview();
+  renderNewDayBanner(); renderAIChip();
   if (state.ai.provider !== 'none' && state.profile.weight) {
     setTimeout(() => { fireHomeTip(); fireDailyAdvice(); fireCumHealthTip(); firePrognosis(); fireProgressScore(); }, 800);
   }
@@ -1827,7 +1991,8 @@ function nextDay() {
   });
   const d = new Date(state.currentDay.date+'T12:00:00');
   d.setDate(d.getDate()+1);
-  state.currentDay = { date:dateStr(d), weight:null, foods:[], exercises:[] };
+  const nextDate = dateStr(d) > todayStr() ? dateStr(d) : todayStr();   // never behind the real date
+  state.currentDay = { date:nextDate, weight:null, foods:[], exercises:[] };
   document.getElementById('weight').value = '';
   updateDateDisplay(); renderLists(); updateDisplay(); updateMacros(); saveState();
   if (state.ai.provider !== 'none') {
@@ -1839,16 +2004,612 @@ function nextDay() {
 }
 
 // ═══════════════════════════════════════════════
+// DAY ROLLOVER — keeps the app on the real date
+// ═══════════════════════════════════════════════
+// Entry ids are Date.now() timestamps → the real day an entry was logged
+function tsDate(id) {
+  const t = Number(id);
+  if (!isFinite(t) || t < 1.5e12 || t > 4e12) return null;
+  return dateStr(new Date(Math.floor(t)));
+}
+let _newDayInfo = null;
+
+// Moves the current log to the real date. Entries typed while the app was stuck on an
+// older date go to the day they were actually logged. Returns true if anything changed.
+function ensureToday() {
+  const today = todayStr();
+  const cd = state.currentDay;
+  if (!cd || !cd.date || cd.date >= today) return false;
+  const buckets = {};
+  const put = (kind, e) => {
+    const d = tsDate(e.id);
+    const b = (d && d > cd.date) ? d : cd.date;
+    (buckets[b] = buckets[b] || { foods:[], exercises:[] })[kind].push(e);
+  };
+  (cd.foods || []).forEach(f => put('foods', f));
+  (cd.exercises || []).forEach(e => put('exercises', e));
+  let saved = null;
+  Object.keys(buckets).sort().forEach(date => {
+    if (date >= today) return;
+    const b = buckets[date];
+    archiveDayFromSaved({ date, weight: date === cd.date ? cd.weight : null, weighed: date === cd.date ? !!cd.weighed : false,
+                          foods: b.foods, exercises: b.exercises });
+    saved = date;
+  });
+  const tb = buckets[today] || { foods:[], exercises:[] };
+  state.currentDay = { date: today, weight: null, foods: tb.foods, exercises: tb.exercises };
+  state.days.sort((a,b) => a.date < b.date ? -1 : 1);
+  // Days between the last logged day and today that have nothing → left blank, just mentioned
+  const skipped = [];
+  const last = state.days.length ? state.days[state.days.length-1].date : null;
+  if (last) { for (let d = addDays(last, 1); d < today && skipped.length < 7; d = addDays(d, 1)) skipped.push(d); }
+  const savedDay = saved ? state.days.find(x => x.date === saved) : null;
+  _newDayInfo = { saved, savedKcal: savedDay ? savedDay.intake : 0, skipped, at: Date.now() };
+  return true;
+}
+
+function checkNewDay() {
+  if (!ensureToday()) return;
+  saveState();
+  updateDateDisplay(); renderLists(); updateDisplay(); updateMacros(); renderNewDayBanner();
+  if (document.getElementById('tab-review')?.classList.contains('active')) renderReviewTab();
+  if (document.getElementById('tab-history')?.classList.contains('active')) renderHistory();
+  if (state.ai.provider !== 'none') { setTimeout(fireHomeTip, 400); setTimeout(() => fireProgressScore(), 1500); }
+}
+
+function renderNewDayBanner() {
+  const el = document.getElementById('newday-banner');
+  if (!el) return;
+  const info = _newDayInfo;
+  if (!info || (!info.saved && !info.skipped.length)) { el.style.display = 'none'; return; }
+  const day = s => new Date(s+'T12:00:00').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'short' });
+  let html = '';
+  if (info.saved) html += `<div class="nd-row"><span class="nd-ico ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><b>New day started</b><span>${escHtml(day(info.saved))} was saved to History · ${Math.round(info.savedKcal||0).toLocaleString('en-US')} kcal</span></div></div>`;
+  if (info.skipped.length) {
+    const names = info.skipped.length === 1 ? day(info.skipped[0]) : `${info.skipped.length} days (${info.skipped.map(s => new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short'})).join(', ')})`;
+    html += `<div class="nd-row"><span class="nd-ico warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><div><b>${escHtml(names)} ${info.skipped.length === 1 ? "wasn't" : "weren't"} logged</b><span>Left blank, so reviews and averages skip ${info.skipped.length === 1 ? 'it' : 'them'}</span></div></div>`;
+  }
+  el.innerHTML = html + '<button class="nd-close" onclick="_newDayInfo=null;renderNewDayBanner()" aria-label="Dismiss">✕</button>';
+  el.style.display = 'block';
+}
+
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkNewDay(); });
+window.addEventListener('pageshow', checkNewDay);
+window.addEventListener('focus', checkNewDay);
+setInterval(checkNewDay, 60000);
+
+// ═══════════════════════════════════════════════
+// AI STATUS LIGHT
+// ═══════════════════════════════════════════════
+const aiStatus = { busy: 0, state: 'ready', until: 0 };
+const AI_NAMES = { groq:'Groq', gemini:'Gemini', mistral:'Mistral', claude:'Claude' };
+function aiSetState(st, until = 0) { aiStatus.state = st; aiStatus.until = until; renderAIChip(); }
+function aiHasKey() {
+  const { provider, groqKey, geminiKey, mistralKey, claudeKey } = state.ai;
+  return (provider==='groq'&&groqKey)||(provider==='gemini'&&geminiKey)||(provider==='mistral'&&mistralKey)||(provider==='claude'&&claudeKey);
+}
+function renderAIChip() {
+  const chip = document.getElementById('m-ai-chip'), label = document.getElementById('m-ai-label');
+  if (!chip || !label) return;
+  const name = AI_NAMES[state.ai.provider];
+  let st = aiStatus.state, text = name || 'No AI';
+  if (!name || !aiHasKey()) { st = 'off'; text = 'No AI'; }
+  else if (st === 'error') text = name + ' · key problem';
+  else if (st === 'limit' && aiStatus.until > Date.now()) text = `${name} · wait ${Math.ceil((aiStatus.until - Date.now())/1000)} s`;
+  else if (aiStatus.busy > 0) { st = 'busy'; text = name + ' · thinking'; }
+  else st = 'ready';
+  chip.dataset.state = st;
+  label.textContent = text;
+  chip.setAttribute('aria-label', 'AI status: ' + text + '. Open settings');
+}
+setInterval(() => { if (aiStatus.state === 'limit') { if (aiStatus.until <= Date.now()) aiStatus.state = 'ready'; renderAIChip(); } }, 1000);
+
+// ═══════════════════════════════════════════════
+// REVIEW — day / week / month stories (all maths local, one AI verdict per full week or month)
+// ═══════════════════════════════════════════════
+function addDays(s, n) { const d = new Date(s+'T12:00:00'); d.setDate(d.getDate()+n); return dateStr(d); }
+function mondayOf(s) { const d = new Date(s+'T12:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return dateStr(d); }
+function fmtDate(s, o) { return new Date(s+'T12:00:00').toLocaleDateString('en-GB', o); }
+function isoWeekNum(s) { const d = new Date(s+'T12:00:00'); d.setDate(d.getDate()+3-((d.getDay()+6)%7)); const w1 = new Date(d.getFullYear(),0,4); return 1+Math.round(((d-w1)/864e5-3+((w1.getDay()+6)%7))/7); }
+const fmtInt = n => Math.round(n).toLocaleString('en-US');
+function fmtKgChange(kg) {
+  if (kg == null || !isFinite(kg)) return { num:'—', unit:'' };
+  const a = Math.abs(kg), sign = kg < -0.0005 ? '−' : kg > 0.0005 ? '+' : '±';
+  return a < 1 ? { num: sign + Math.round(a*1000), unit:'g' } : { num: sign + a.toFixed(1), unit:'kg' };
+}
+
+// The log for one date: a saved day, or today's live log
+function dayRecord(date) {
+  const saved = state.days.find(d => d.date === date);
+  if (saved) return saved;
+  const cd = state.currentDay;
+  if (cd.date === date && (cd.foods.length || cd.exercises.length)) {
+    const intake = calcIntake(), burned = calcBurned(), net = intake - burned;
+    return { date, foods: cd.foods, exercises: cd.exercises, intake, burned, net, tdee: state.tdee, deficit: (state.tdee||state.bmr||0) - net, weight: cd.weight, live: true };
+  }
+  return null;
+}
+// Smoothed "trend" weight (10% per weigh-in), so one salty dinner doesn't look like a gain
+function trendSeries() {
+  let t = null;
+  return weightSeries().map(p => { t = t == null ? p.w : t + 0.1 * (p.w - t); return { date: p.date, w: p.w, t }; });
+}
+function trendAt(date) { const s = trendSeries().filter(p => p.date <= date); return s.length ? s[s.length-1].t : null; }
+
+function buildReview(kind, start, end) {
+  const tdeeNow = state.tdee || state.bmr || 2000;
+  const dates = []; for (let d = start; d <= end; d = addDays(d, 1)) dates.push(d);
+  const pT = proteinTarget();
+  const perDay = dates.map(date => {
+    const r = dayRecord(date);
+    if (!r) return { date, missing: true };
+    const net = r.net ?? ((r.intake||0) - (r.burned||0));
+    const tdee = r.tdee || tdeeNow;
+    const protein = (r.foods||[]).reduce((s,f) => s + (+f.protein||0), 0);
+    return { date, net, intake: r.intake||0, burned: r.burned||0, tdee, deficit: r.deficit ?? (tdee - net), protein, foods: r.foods||[], exercises: r.exercises||[], live: !!r.live };
+  });
+  const logged = perDay.filter(d => !d.missing);
+  if (!logged.length) return null;
+  const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const avg = (a, f) => a.length ? sum(a, f) / a.length : 0;
+
+  // Weight: scale change, prediction from deficit, trend
+  const series = weightSeries();
+  const before = series.filter(p => p.date < start), inP = series.filter(p => p.date >= start && p.date <= end);
+  const base = before.length ? before[before.length-1] : inP[0];
+  const last = inP.length ? inP[inP.length-1] : null;
+  const scaleKg = base && last && base !== last ? last.w - base.w : null;
+  const totalDeficit = sum(logged, d => d.deficit);
+  const predictedKg = -totalDeficit / 7700;
+  const tStart = trendAt(addDays(start, -1)) ?? (inP[0] ? inP[0].w : null), tEnd = trendAt(end);
+  const trendKg = tStart != null && tEnd != null && inP.length ? tEnd - tStart : null;
+
+  // Days
+  const biggest = logged.reduce((a, d) => d.net > a.net ? d : a, logged[0]);
+  const best = logged.reduce((a, d) => d.deficit > a.deficit ? d : a, logged[0]);
+  const overDays = logged.filter(d => d.net > d.tdee);
+  const isWeekend = d => { const w = new Date(d.date+'T12:00:00').getDay(); return w === 0 || w === 6; };
+  const wkd = logged.filter(d => !isWeekend(d)), wke = logged.filter(isWeekend);
+
+  // Foods
+  const map = new Map();
+  logged.forEach(d => d.foods.forEach(f => {
+    const k = String(f.name||'').toLowerCase().replace(/\s+/g,' ').trim(); if (!k) return;
+    const e = map.get(k) || { name: f.name, count: 0, kcal: 0, protein: 0 };
+    e.count++; e.kcal += +f.kcal||0; e.protein += +f.protein||0; map.set(k, e);
+  }));
+  const foods = [...map.values()].sort((a,b) => b.count - a.count || b.kcal - a.kcal);
+  const sneaky = foods.filter(f => f.count >= 2 && f.kcal/f.count >= 250 && f.protein/(f.kcal/100) < 3)
+                      .sort((a,b) => b.kcal - a.kcal)[0] || null;
+
+  // Movement + protein
+  const reps = countReps(logged.flatMap(d => d.exercises));
+  const len = dates.length;
+  const prev = []; for (let d = addDays(start, -len); d < start; d = addDays(d, 1)) { const r = dayRecord(d); if (r) prev.push(r); }
+  const prevReps = countReps(prev.flatMap(r => r.exercises||[]));
+  const burned = sum(logged, d => d.burned);
+  const proteinHit = pT ? logged.filter(d => d.protein >= pT).length : 0;
+
+  // Streak + real TDEE
+  let streak = 0, run = 0; perDay.forEach(d => { run = d.missing ? 0 : run + 1; streak = Math.max(streak, run); });
+  const realTDEE = logged.length >= 14 && trendKg != null ? Math.round(avg(logged, d => d.net) + (-trendKg) * 7700 / len) : null;
+
+  // Weeks inside a month
+  let bestWeek = null;
+  if (kind === 'month') {
+    const weeks = {};
+    logged.forEach(d => { const m = mondayOf(d.date); (weeks[m] = weeks[m] || []).push(d); });
+    Object.entries(weeks).forEach(([m, ds]) => { const tot = sum(ds, d => d.deficit); if (!bestWeek || tot > bestWeek.deficit) bestWeek = { start: m, deficit: tot, days: ds.length }; });
+  }
+
+  const partial = end >= todayStr();
+  const key = `${kind}:${start}`;
+  let label;
+  if (kind === 'day') label = fmtDate(start, { weekday:'long', day:'numeric', month:'long' });
+  else if (kind === 'week') label = `${fmtDate(start,{day:'numeric'})}–${fmtDate(end,{day:'numeric', month:'short'})}`;
+  else label = fmtDate(start, { month:'long', year:'numeric' });
+
+  return { kind, key, start, end, label, partial, dates, perDay, logged, tdee: tdeeNow, pT,
+    scaleKg, predictedKg, trendKg, base, last, totalDeficit, avgIntake: avg(logged, d => d.net), avgProtein: avg(logged, d => d.protein),
+    biggest, best, overDays, wkdAvg: wkd.length ? avg(wkd, d => d.net) : null, wkeAvg: wke.length ? avg(wke, d => d.net) : null,
+    foods, sneaky, reps, prevReps, burned, proteinHit, streak, realTDEE, bestWeek };
+}
+
+// ── What reviews exist ──
+function reviewPeriods(kind) {
+  const today = todayStr(), out = [];
+  if (kind === 'day') {
+    for (let i = 1; i <= 21; i++) { const d = addDays(today, -i); if (dayRecord(d)) out.push([d, d]); if (out.length >= 10) break; }
+  } else if (kind === 'week') {
+    let m = addDays(mondayOf(today), -7);
+    for (let i = 0; i < 12 && out.length < 6; i++, m = addDays(m, -7)) { const e = addDays(m, 6); if (buildReview('week', m, e)) out.push([m, e]); }
+  } else {
+    const t = new Date(today+'T12:00:00');
+    for (let i = 1; i <= 12 && out.length < 6; i++) {
+      const s = dateStr(new Date(t.getFullYear(), t.getMonth()-i, 1)), e = dateStr(new Date(t.getFullYear(), t.getMonth()-i+1, 0));
+      if (buildReview('month', s, e)) out.push([s, e]);
+    }
+  }
+  return out;
+}
+function currentPeriod(kind) {
+  const today = todayStr();
+  if (kind === 'day') return [today, today];
+  if (kind === 'week') return [mondayOf(today), addDays(mondayOf(today), 6)];
+  const t = new Date(today+'T12:00:00');
+  return [dateStr(new Date(t.getFullYear(), t.getMonth(), 1)), dateStr(new Date(t.getFullYear(), t.getMonth()+1, 0))];
+}
+
+// ── Colours: follow the active skin ──
+function hexToRgb(h) { const m = String(h).trim().match(/^#?([0-9a-f]{6})$/i); if (!m) return null; const n = parseInt(m[1],16); return [n>>16&255, n>>8&255, n&255]; }
+function textOn(bg) {
+  const c = hexToRgb(bg); if (!c) return '#ffffff';
+  const L = c.map(v => { v /= 255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); });
+  const lum = .2126*L[0] + .7152*L[1] + .0722*L[2];
+  return lum > .22 ? '#111111' : '#ffffff';
+}
+function contrastRatio(a, b) {
+  const lum = h => { const c = hexToRgb(h); if (!c) return 0; const L = c.map(v => { v /= 255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }); return .2126*L[0] + .7152*L[1] + .0722*L[2]; };
+  const x = lum(a), y = lum(b); return (Math.max(x,y) + .05) / (Math.min(x,y) + .05);
+}
+// Highlight colour for a story card: the most readable colour that isn't the text colour
+function storyHighlight(bg, fg, pal) {
+  const cands = [...pal, '#ffd23f', '#ffffff', '#111111'].filter(c => c.toLowerCase() !== fg.toLowerCase() && c.toLowerCase() !== bg.toLowerCase());
+  const best = cands.map(c => [c, contrastRatio(c, bg)]).sort((a, b) => b[1] - a[1])[0];
+  return best && best[1] >= 3 ? best[0] : fg;
+}
+function storyPalette() {
+  const t = THEMES[currentSkin] || {};
+  const list = (t.story || ['--cyan','--violet','--green','--yellow','--red'].map(cv)).filter(c => hexToRgb(c));
+  return [...new Set(list.map(c => c.toLowerCase()))];
+}
+
+// ── Review tab ──
+let reviewKind = 'week';
+function setReviewKind(k) { reviewKind = k; renderReviewTab(); }
+function renderReviewTab() {
+  const el = document.getElementById('tab-review'); if (!el) return;
+  ['day','week','month'].forEach(k => document.getElementById('rv-seg-'+k)?.classList.toggle('active', k === reviewKind));
+  const periods = reviewPeriods(reviewKind);
+  const pal = storyPalette(), accent = pal[0] || cv('--cyan'), on = textOn(accent);
+  const hero = document.getElementById('rv-hero'), list = document.getElementById('rv-list');
+  const word = { day:'day', week:'week', month:'month' }[reviewKind];
+  const sub = R => {
+    const ch = fmtKgChange(R.scaleKg ?? R.predictedKg);
+    if (R.kind === 'day') return `${fmtInt(R.logged[0].net)} kcal · ${R.logged[0].deficit >= 0 ? fmtInt(R.logged[0].deficit)+' under' : fmtInt(-R.logged[0].deficit)+' over'}`;
+    return `${ch.num} ${ch.unit} · ${R.logged.length} of ${R.dates.length} days logged`;
+  };
+  if (periods.length) {
+    const [s, e] = periods[0], R = buildReview(reviewKind, s, e);
+    const cards = storyCards(R).length;
+    hero.innerHTML = `<button class="rv-hero" style="background:${accent};color:${on}" onclick="openReview('${reviewKind}','${s}','${e}')">
+      <svg class="rv-hero-ring" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="28"></circle></svg>
+      <span class="rv-hero-k">${reviewKind === 'day' ? 'YOUR DAY' : 'YOUR ' + word.toUpperCase() + ' IS READY'}</span>
+      <span class="rv-hero-t">${escHtml(R.label)}</span>
+      <span class="rv-hero-s">${escHtml(sub(R))} · ${cards} ${cards === 1 ? 'story' : 'stories'}</span>
+      <span class="rv-play" style="background:${on};color:${accent}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Play</span></button>`;
+  } else {
+    const [cs, ce] = currentPeriod(reviewKind);
+    const when = reviewKind === 'day' ? 'tomorrow morning' : reviewKind === 'week' ? 'on Monday' : 'on the 1st';
+    const canPreview = !!buildReview(reviewKind, cs, ce);
+    hero.innerHTML = `<div class="rv-empty"><b>Your first ${word} review arrives ${when}.</b><span>Keep logging; it's built from your own days.</span>
+      ${canPreview ? `<button class="btn-add" onclick="openReview('${reviewKind}','${cs}','${ce}')">Preview this ${word} so far</button>` : ''}</div>`;
+  }
+  const rest = periods.slice(1);
+  list.innerHTML = rest.length ? rest.map(([s, e]) => {
+    const R = buildReview(reviewKind, s, e);
+    const badge = reviewKind === 'day' ? fmtDate(s,{day:'numeric'}) : reviewKind === 'week' ? 'WK' + isoWeekNum(s) : fmtDate(s,{month:'short'}).toUpperCase();
+    return `<button class="rv-item" onclick="openReview('${reviewKind}','${s}','${e}')"><span class="rv-badge">${badge}</span><span class="rv-item-txt"><b>${escHtml(R.label)}</b><span>${escHtml(sub(R))}</span></span><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg></button>`;
+  }).join('') : `<div class="rv-none">Earlier ${word} reviews will collect here.</div>`;
+  document.getElementById('rv-earlier-label').style.display = 'block';
+}
+
+// ── Story cards ──
+function storyCards(R) {
+  const cards = [];
+  const ch = fmtKgChange(R.scaleKg ?? R.predictedKg);
+  const lost = (R.scaleKg ?? R.predictedKg) < 0;
+  const unitWord = R.kind;
+  const dayName = d => fmtDate(d, { weekday:'long' });
+  if (R.kind === 'day') {
+    const d = R.logged[0];
+    const under = d.deficit >= 0;
+    const pState = !R.pT ? '' : d.protein >= R.pT ? 'Protein: done.' : d.protein >= R.pT*0.85 ? 'Protein: almost.' : 'Protein: short.';
+    cards.push({ kind:'day-1', html: `
+      <div class="st-k">${escHtml(R.label)}</div>
+      <div class="st-h1">${fmtInt(Math.abs(d.deficit))} kcal ${under ? 'under' : 'over'}.${pState ? '<br>' + pState : ''}</div>
+      <div class="st-tiles three">
+        <div><span>Eaten</span><b>${fmtInt(d.intake)}</b></div>
+        <div><span>Protein</span><b>${Math.round(d.protein)}${R.pT ? '<small>/' + R.pT + '</small>' : '<small> g</small>'}</b></div>
+        <div><span>Burned</span><b>${fmtInt(d.burned)}</b></div>
+      </div>
+      ${dayTimeline(d)}` });
+    cards.push({ kind:'summary', html: summaryHTML(R) });
+    return cards;
+  }
+  // 1 — cover
+  const blocks = Math.abs(R.scaleKg ?? R.predictedKg) * 1000 / 250;
+  cards.push({ kind:'cover', html: `
+    <div class="st-k">${R.partial ? 'So far this ' + unitWord : 'This ' + unitWord} you ${lost ? 'lost' : (ch.num.startsWith('+') ? 'gained' : 'held steady at')}</div>
+    <div class="st-mega">${ch.num.replace(/^[−+±]/,'')}<small> ${ch.unit}</small></div>
+    ${lost && blocks >= 0.8 ? `<div class="st-lead">That's ${blocks < 1.25 ? 'a block' : blocks < 1.75 ? 'a block and a half' : Math.round(blocks) + ' blocks'} of butter, gone.</div>` : ''}
+    ${R.scaleKg == null ? '<div class="st-lead small">No weigh-ins to compare yet, so this is estimated from your calorie deficit.</div>' : ''}
+    <div class="st-tiles">
+      <div><span>Scale</span><b>${R.base && R.last && R.base !== R.last ? R.base.w.toFixed(1) + ' → ' + R.last.w.toFixed(1) : 'not enough weigh-ins'}</b></div>
+      <div><span>Deficit predicted</span><b>${fmtKgChange(R.predictedKg).num} ${fmtKgChange(R.predictedKg).unit}</b></div>
+    </div>
+    ${R.kind === 'month' ? monthHeat(R) : ''}` });
+  // 2 — days (week) / numbers (month)
+  if (R.kind === 'week') {
+    const max = Math.max(R.tdee * 1.25, ...R.logged.map(d => d.net));
+    const bars = R.perDay.map(d => {
+      const l = fmtDate(d.date, { weekday:'narrow' });
+      if (d.missing) return `<div class="st-bar miss"><i>—</i><span style="height:40px"></span><em>${l}</em></div>`;
+      return `<div class="st-bar${d.net > d.tdee ? ' over' : ''}"><i>${(d.net/1000).toFixed(1)}k</i><span style="height:${Math.max(6, Math.round(d.net/max*260))}px"></span><em>${l}</em></div>`;
+    }).join('');
+    const line = Math.round(R.tdee / max * 260);
+    const missing = R.perDay.filter(d => d.missing).map(d => dayName(d.date));
+    let head, lead;
+    if (R.overDays.length) {
+      const b = R.biggest, overBy = b.net - b.tdee;
+      const restDef = R.logged.filter(d => d !== b).reduce((s, d) => s + Math.max(0, d.deficit), 0);
+      head = `${R.overDays.length === 1 ? 'Other days: solid.' : R.overDays.length + ' days over TDEE.'}<br>${escHtml(dayName(b.date))}: <span class="hl">${fmtInt(b.net)} kcal.</span>`;
+      lead = `${escHtml(dayName(b.date))} was ${fmtInt(overBy)} kcal over your TDEE${restDef > 0 ? `, about ${Math.max(1, Math.round(overBy/restDef*100))}% of the deficit you built on the other days` : ''}.`;
+    } else {
+      head = `Every logged day<br>under your TDEE.`;
+      lead = `Your biggest day was ${escHtml(dayName(R.biggest.date))} at ${fmtInt(R.biggest.net)} kcal; your best was ${escHtml(dayName(R.best.date))}, ${fmtInt(R.best.deficit)} under.`;
+    }
+    cards.push({ kind:'days', html: `
+      <div class="st-h1">${head}</div><div class="st-lead small">${lead}</div>
+      <div class="st-bars">${bars}<div class="st-tdee" style="bottom:${line + 28}px"><b>TDEE ${fmtInt(R.tdee)}</b></div></div>
+      ${missing.length ? `<div class="st-foot">${escHtml(missing.join(', '))} ${missing.length === 1 ? "wasn't" : "weren't"} logged.</div>` : ''}` });
+  } else {
+    const ws = R.wkdAvg != null && R.wkeAvg != null;
+    cards.push({ kind:'numbers', html: `
+      <div class="st-h1">${R.logged.length} of ${R.dates.length} days logged.</div>
+      <div class="st-tiles">
+        <div><span>Longest streak</span><b>${R.streak} day${R.streak === 1 ? '' : 's'}</b></div>
+        <div><span>Your real TDEE</span><b>${R.realTDEE ? fmtInt(R.realTDEE) : '—'}</b><small>${R.realTDEE ? 'formula said ' + fmtInt(R.tdee) : 'needs 14+ logged days'}</small></div>
+        <div><span>Avg intake</span><b>${fmtInt(R.avgIntake)}</b></div>
+        <div><span>Total deficit</span><b>${fmtInt(R.totalDeficit)}</b></div>
+        ${ws ? `<div><span>Weekdays avg</span><b>${fmtInt(R.wkdAvg)}</b></div><div><span>Weekends avg</span><b>${fmtInt(R.wkeAvg)}</b></div>` : ''}
+        ${R.bestWeek ? `<div class="wide"><span>Best week</span><b>${escHtml(fmtDate(R.bestWeek.start,{day:'numeric',month:'short'}))} · ${fmtInt(R.bestWeek.deficit)} kcal under</b></div>` : ''}
+      </div>` });
+  }
+  // 3 — foods
+  if (R.foods.length) {
+    const top = R.foods[0];
+    cards.push({ kind:'foods', html: `
+      <div class="st-k">Your most-logged food</div>
+      <div class="st-h1 big">${escHtml(top.name)}</div>
+      <div class="st-lead small">${top.count} time${top.count === 1 ? '' : 's'} · ${fmtInt(top.kcal)} kcal · ${Math.round(top.protein)} g protein</div>
+      <div class="st-list"><div class="st-list-h"><span>TOP ${Math.min(5, R.foods.length)} THIS ${unitWord.toUpperCase()}</span><span>KCAL</span></div>
+        ${R.foods.slice(0,5).map((f,i) => `<div class="st-li"><b>${i+1}</b><span>${escHtml(f.name)}</span><em>${f.count}×</em><strong>${fmtInt(f.kcal)}</strong></div>`).join('')}</div>
+      ${R.sneaky && R.sneaky !== top ? `<div class="st-callout">Sneaky one: ${escHtml(R.sneaky.name)}. ${R.sneaky.count} times added ${fmtInt(R.sneaky.kcal)} kcal but only ${Math.round(R.sneaky.protein)} g protein.</div>` : ''}` });
+  }
+  // 4 — movement + protein (week only)
+  if (R.kind === 'week') {
+    const kinds = [['squats','Squats'],['pushups','Push-ups'],['situps','Sit-ups']].filter(([k]) => R.reps[k] > 0)
+      .sort((a,b) => R.reps[b[0]] - R.reps[a[0]]);
+    const lead = kinds[0];
+    const diff = lead ? R.reps[lead[0]] - R.prevReps[lead[0]] : 0;
+    const chips = R.perDay.map(d => {
+      const l = fmtDate(d.date, { weekday:'narrow' });
+      if (d.missing) return `<span class="st-chip miss">${l}</span>`;
+      return `<span class="st-chip${R.pT && d.protein >= R.pT ? ' on' : ''}">${l}</span>`;
+    }).join('');
+    cards.push({ kind:'moves', html: `
+      <div class="st-h1">${kinds.length ? 'You moved.' : R.burned ? 'You moved.' : 'A quiet week for training.'}</div>
+      <div class="st-tiles">
+        ${lead ? `<div class="wide hero"><span>${lead[1]}</span><b class="mega">${fmtInt(R.reps[lead[0]])}</b><small>${diff > 0 ? 'Up ' + diff + ' on last week' : diff < 0 ? 'Down ' + (-diff) + ' on last week' : 'Same as last week'}</small></div>` : ''}
+        ${kinds.slice(1).map(([k, n]) => `<div><span>${n}</span><b>${fmtInt(R.reps[k])}</b></div>`).join('')}
+        <div${kinds.length % 2 === 0 ? ' class="wide"' : ''}><span>Burned by exercise</span><b>${fmtInt(R.burned)} kcal</b></div>
+      </div>
+      ${R.pT ? `<div class="st-k" style="margin-top:20px">PROTEIN TARGET (${R.pT} G)</div><div class="st-chips">${chips}</div>
+      <div class="st-lead small">Hit on ${R.proteinHit} of ${R.logged.length} logged days · avg ${Math.round(R.avgProtein)} g</div>` : ''}` });
+  }
+  // 5 — summary
+  cards.push({ kind:'summary', html: summaryHTML(R) });
+  return cards;
+}
+
+function dayTimeline(d) {
+  const items = d.foods.map(f => ({ f, t: Number(f.id) > 1.5e12 ? new Date(Number(f.id)) : null })).sort((a,b) => (a.t||0) - (b.t||0));
+  if (!items.length) return '';
+  const tot = items.reduce((s, x) => s + (+x.f.protein||0), 0);
+  const slot = h => h < 11 ? 'Breakfast' : h < 15 ? 'Lunch' : h < 18 ? 'Snack' : 'Dinner';
+  const top = items.reduce((a, x) => (+x.f.protein||0) > (+a.f.protein||0) ? x : a, items[0]);
+  const share = tot ? (+top.f.protein||0) / tot : 0;
+  const insight = items.length >= 3 && share > 0.35 && top.t
+    ? `${slot(top.t.getHours())} carried ${Math.round(share*100)}% of your protein. Spreading it more evenly helps keep you full.`
+    : d.deficit < 0 ? `You went ${fmtInt(-d.deficit)} kcal over. One smaller portion of your biggest item would have covered it.` : '';
+  return `<div class="st-k" style="margin-top:20px">YOUR DAY</div><div class="st-tl">${items.slice(0,7).map(x => `
+    <div class="st-tl-i"><i></i><div><em>${x.t ? String(x.t.getHours()).padStart(2,'0') + ':' + String(x.t.getMinutes()).padStart(2,'0') : '—'}</em><b>${escHtml(x.f.name)}</b></div><div class="r"><b>${fmtInt(x.f.kcal)}</b><em>${Math.round(+x.f.protein||0)} g protein</em></div></div>`).join('')}</div>
+    ${insight ? `<div class="st-callout">${insight}</div>` : ''}`;
+}
+
+function monthHeat(R) {
+  const first = new Date(R.start+'T12:00:00'), pad = (first.getDay()+6)%7;
+  const cells = Array(pad).fill('<span></span>').join('') + R.perDay.map(d => {
+    const n = new Date(d.date+'T12:00:00').getDate();
+    if (d.missing) return `<span class="hm miss">${n}</span>`;
+    if (d.net > d.tdee) return `<span class="hm over">${n}</span>`;
+    const lvl = d.deficit >= 600 ? 1 : d.deficit >= 300 ? .7 : .4;
+    return `<span class="hm" style="--lvl:${lvl}">${n}</span>`;
+  }).join('');
+  return `<div class="st-heat">${'MTWTFSS'.split('').map(x => `<em>${x}</em>`).join('')}${cells}</div>
+    <div class="st-legend"><span><i class="hm" style="--lvl:1"></i>Bigger deficit</span><span><i class="hm over"></i>Over TDEE</span><span><i class="hm miss"></i>Not logged</span></div>`;
+}
+
+function summaryHTML(R) {
+  const ch = fmtKgChange(R.scaleKg ?? R.predictedKg);
+  const ai = (state.reviewAI || {})[R.key];
+  const wk = R.kind === 'week' ? 'WEEK ' + isoWeekNum(R.start) : R.kind === 'month' ? fmtDate(R.start,{month:'long'}).toUpperCase() : 'DAY';
+  const stats = R.kind === 'day'
+    ? [['Eaten', fmtInt(R.logged[0].intake)], ['Deficit', fmtInt(R.logged[0].deficit)], ['Protein', Math.round(R.logged[0].protein) + ' g'], ['Burned', fmtInt(R.logged[0].burned)]]
+    : [['Days logged', `${R.logged.length} / ${R.dates.length}`], ['Avg intake', fmtInt(R.avgIntake)], ['Total deficit', fmtInt(R.totalDeficit)],
+       ['Best day', `${fmtDate(R.best.date,{weekday:'short'})} −${fmtInt(R.best.deficit)}`], ['Top food', R.foods[0] ? escHtml(R.foods[0].name) : '—'],
+       R.reps.squats ? ['Squats', fmtInt(R.reps.squats)] : ['Burned', fmtInt(R.burned)]];
+  let aiHtml = '';
+  if (R.kind !== 'day') {
+    if (ai) aiHtml = `<div class="st-ai"><span class="st-ai-score">${ai.score.toFixed(1)}</span><div><em>AI VERDICT · ${escHtml((AI_NAMES[ai.provider]||'AI').toUpperCase())}</em><p>${escHtml(ai.verdict)}</p></div></div>`;
+    else if (R.partial) aiHtml = `<div class="st-ai muted"><div><em>AI VERDICT</em><p>Comes with the full review once the ${R.kind} is over.</p></div></div>`;
+    else if (state.ai.provider !== 'none' && aiHasKey()) aiHtml = `<div class="st-ai muted" id="st-ai-pending"><div><em>AI VERDICT</em><p>✦ Reading your ${R.kind}…</p></div></div>`;
+  }
+  const big = R.kind === 'day'
+    ? `${fmtInt(Math.abs(R.logged[0].deficit))}<small> kcal ${R.logged[0].deficit >= 0 ? 'under' : 'over'}</small>`
+    : `${ch.num}<small> ${ch.unit}</small>`;
+  return `<div class="st-share">
+      <div class="st-share-top"><span>CALTRACK · ${wk}</span><span>${escHtml(R.label)}</span></div>
+      <div class="st-mega sm">${big}</div>
+      <div class="st-share-grid">${stats.map(([k,v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+    </div>
+    ${aiHtml}
+    <div class="st-actions"><button class="st-btn solid" onclick="event.stopPropagation();shareReviewImage()">Share image</button><button class="st-btn" onclick="event.stopPropagation();storyGo(0)">Replay</button></div>`;
+}
+
+// ── Viewer ──
+let _rv = null; // { R, cards, i, pal }
+function openReview(kind, start, end) {
+  const R = buildReview(kind, start, end); if (!R) return;
+  _rv = { R, cards: storyCards(R), i: 0, pal: storyPalette() };
+  document.getElementById('rv-viewer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderStory();
+  if (kind !== 'day' && !R.partial) fireReviewVerdict(R);
+}
+function closeReview() { document.getElementById('rv-viewer').classList.remove('open'); document.body.style.overflow = ''; _rv = null; }
+function storyGo(i) { if (!_rv) return; _rv.i = Math.max(0, Math.min(_rv.cards.length-1, i)); renderStory(); }
+function storyTap(e) {
+  if (!_rv || e.target.closest('button')) return;
+  const x = e.clientX / window.innerWidth;
+  if (x < 0.33) storyGo(_rv.i - 1); else if (_rv.i < _rv.cards.length - 1) storyGo(_rv.i + 1);
+}
+function renderStory() {
+  const v = document.getElementById('rv-viewer'); if (!_rv) return;
+  const { R, cards, i, pal } = _rv;
+  const c = cards[i];
+  const neutral = c.kind === 'summary' || (R.kind === 'month' && c.kind === 'cover');
+  const bg = neutral ? cv('--bg') : pal[(i) % pal.length] || cv('--card');
+  const fg = neutral ? cv('--text') : textOn(bg);
+  const accent = pal[0] || cv('--cyan');
+  v.style.setProperty('--st-bg', bg); v.style.setProperty('--st-fg', fg);
+  v.style.setProperty('--st-accent', accent); v.style.setProperty('--st-on-accent', textOn(accent));
+  const hl = neutral ? accent : storyHighlight(bg, fg, pal);
+  v.style.setProperty('--st-hl', hl); v.dataset.hlsame = hl.toLowerCase() === String(fg).toLowerCase() ? '1' : '0';
+  const segs = cards.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('');
+  const title = R.kind === 'day' ? 'Day review' : (R.partial ? `This ${R.kind} so far · ` : (R.kind === 'week' ? 'Week · ' : 'Month · ')) + R.label;
+  v.innerHTML = `<div class="st-card" onclick="storyTap(event)">
+    <div class="st-segs">${segs}</div>
+    <div class="st-top"><span>${escHtml(title)}</span><button class="st-x" onclick="event.stopPropagation();closeReview()" aria-label="Close review"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div class="st-body st-${c.kind}">${c.html}</div>
+    <div class="st-bottom"><span>${i < cards.length - 1 ? 'Tap to continue' : 'Done'}</span><span>${i+1} / ${cards.length}</span></div>
+  </div>`;
+}
+
+// ── One meaningful AI verdict per finished week / month, cached forever ──
+async function fireReviewVerdict(R) {
+  state.reviewAI = state.reviewAI || {};
+  if (state.reviewAI[R.key] || state.ai.provider === 'none' || !aiHasKey()) return;
+  const data = {
+    period: `${R.kind} ${R.label}`, days_logged: `${R.logged.length}/${R.dates.length}`, tdee: R.tdee,
+    daily_net_kcal: R.perDay.map(d => `${fmtDate(d.date,{weekday:'short', day:'numeric'})}: ${d.missing ? 'not logged' : Math.round(d.net)}`).join(', '),
+    scale_change: R.scaleKg != null ? `${R.scaleKg.toFixed(2)} kg` : 'no weigh-ins', predicted_from_deficit: `${R.predictedKg.toFixed(2)} kg`,
+    trend_change: R.trendKg != null ? `${R.trendKg.toFixed(2)} kg` : 'n/a',
+    weekday_avg: R.wkdAvg != null ? Math.round(R.wkdAvg) : 'n/a', weekend_avg: R.wkeAvg != null ? Math.round(R.wkeAvg) : 'n/a',
+    days_over_tdee: R.overDays.length, protein: R.pT ? `target ${R.pT} g, hit ${R.proteinHit}/${R.logged.length} days, avg ${Math.round(R.avgProtein)} g` : 'n/a',
+    top_foods: R.foods.slice(0,5).map(f => `${f.name} ×${f.count} (${Math.round(f.kcal)} kcal, ${Math.round(f.protein)} g protein)`).join('; '),
+    low_protein_calorie_food: R.sneaky ? `${R.sneaky.name} ×${R.sneaky.count}, ${Math.round(R.sneaky.kcal)} kcal` : 'none',
+    reps: `squats ${R.reps.squats} (prev ${R.prevReps.squats}), push-ups ${R.reps.pushups} (prev ${R.prevReps.pushups}), sit-ups ${R.reps.situps} (prev ${R.prevReps.situps})`,
+    real_tdee_estimate: R.realTDEE || 'n/a', body_weight: state.profile.weight || 'n/a', goal_weight: state.profile.goalWeight || 'not set'
+  };
+  const prompt = `A person's real tracking data for one ${R.kind}:
+${JSON.stringify(data)}
+
+Write the ONE insight that matters most for them. It must connect at least two of these facts (for example weekend intake vs the ${R.kind}'s loss, a specific food vs protein, scale vs predicted, or training vs last ${R.kind}). Use their actual numbers. End with one specific, doable change for next ${R.kind}. Max 32 words, no greeting, no generic praise.
+Also score the ${R.kind} 0–10: 8–10 = steady loss of 0.25–1% body weight per week with consistent logging; 5–7 = slow, patchy logging or stalled; below 5 = gaining or losing faster than 1%/week.
+Reply ONLY with JSON: {"score": number, "verdict": "text"}`;
+  try {
+    const resp = await callAI(prompt, { schema:{ type:'object', additionalProperties:false, required:['score','verdict'],
+      properties:{ score:{type:'number'}, verdict:{type:'string'} } }, maxTokens:1500, effort:'low' });
+    const p = parseAIJson(resp);
+    const score = Math.round(Math.max(0, Math.min(10, aiNum(p.score))) * 2) / 2;
+    if (!isFinite(score) || !p.verdict) throw new Error('no verdict');
+    state.reviewAI[R.key] = { score, verdict: String(p.verdict).slice(0, 260), provider: state.ai.provider, at: Date.now() };
+    saveState();
+  } catch(e) {
+    console.warn('Review verdict failed', e);
+    const el = document.getElementById('st-ai-pending'); if (el) el.querySelector('p').textContent = 'Couldn\'t get a verdict right now. Open this review again later.';
+    return;
+  }
+  if (_rv && _rv.R.key === R.key) { _rv.cards = storyCards(_rv.R); renderStory(); }
+}
+
+// ── Share image (drawn on a canvas, then the iPhone share sheet) ──
+function drawShareCanvas(R) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const pal = storyPalette(), bg = pal[0] || '#ff6a2b', fg = textOn(bg);
+  const font = (w, s) => `${w} ${s}px -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif`;
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.strokeStyle = fg; x.globalAlpha = .1; x.lineWidth = 80; x.beginPath(); x.arc(W - 120, 150, 260, 0, Math.PI*2); x.stroke(); x.globalAlpha = 1;
+  x.fillStyle = fg;
+  const wk = R.kind === 'week' ? 'WEEK ' + isoWeekNum(R.start) : R.kind === 'month' ? fmtDate(R.start,{month:'long'}).toUpperCase() : 'DAY';
+  x.font = font(800, 40); x.fillText('CALTRACK · ' + wk, 90, 140);
+  x.font = font(600, 44); x.fillText(R.label, 90, 200);
+  const ch = R.kind === 'day'
+    ? { num: fmtInt(Math.abs(R.logged[0].deficit)), unit: 'kcal ' + (R.logged[0].deficit >= 0 ? 'under' : 'over') }
+    : fmtKgChange(R.scaleKg ?? R.predictedKg);
+  x.font = font(900, R.kind === 'day' ? 240 : 300); x.fillText(ch.num, 80, 520);
+  const nw = x.measureText(ch.num).width;
+  x.font = font(800, R.kind === 'day' ? 64 : 110); x.fillText(ch.unit, 100 + nw, 520);
+  const stats = R.kind === 'day'
+    ? [['Eaten', fmtInt(R.logged[0].intake)], ['Deficit', fmtInt(R.logged[0].deficit)], ['Protein', Math.round(R.logged[0].protein)+' g'], ['Burned', fmtInt(R.logged[0].burned)]]
+    : [['Days logged', `${R.logged.length} / ${R.dates.length}`], ['Avg intake', fmtInt(R.avgIntake)], ['Total deficit', fmtInt(R.totalDeficit)],
+       ['Best day', `${fmtDate(R.best.date,{weekday:'short'})} −${fmtInt(R.best.deficit)}`], ['Top food', R.foods[0] ? R.foods[0].name : '—'], ['Squats', fmtInt(R.reps.squats)]];
+  stats.forEach(([k, v], i) => {
+    const cx = 90 + (i % 2) * 460, cy = 660 + Math.floor(i / 2) * 170;
+    x.globalAlpha = .72; x.font = font(700, 36); x.fillText(k, cx, cy); x.globalAlpha = 1;
+    x.font = font(900, 64);
+    let t = String(v); while (x.measureText(t).width > 420 && t.length > 4) t = t.slice(0, -2) + '…';
+    x.fillText(t, cx, cy + 74);
+  });
+  const ai = (state.reviewAI || {})[R.key];
+  if (ai) {
+    x.font = font(600, 38); const words = ai.verdict.split(' '); let line = '', y = 1190; const lines = [];
+    words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > 900) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line);
+    const shown = lines.slice(0, 4);
+    if (lines.length > 4) { let l = shown[3]; while (x.measureText(l + '…').width > 900 && l.length > 1) l = l.slice(0, -1); shown[3] = l.replace(/[\s,.;:]+$/, '') + '…'; }
+    shown.forEach((l, i) => x.fillText(l, 90, H - 70 - (shown.length - 1 - i) * 50));
+  }
+  return c;
+}
+async function shareReviewImage() {
+  if (!_rv) return;
+  const c = drawShareCanvas(_rv.R);
+  const url = c.toDataURL('image/png');
+  const bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const file = new File([arr], `caltrack-${_rv.R.key.replace(':','-')}.png`, { type:'image/png' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], title:'My CalTrack review' }); return; }
+  } catch(e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ═══════════════════════════════════════════════
 // MODERN UI — layouts, summary, tab bar, quick sheet
 // ═══════════════════════════════════════════════
 const MODERN_LAYOUTS = ['fitness','health','bold','wright','hadid'];
-const TAB_TITLES = { today:'Today', food:'Food', graphs:'Trends', history:'History' };
+const TAB_TITLES = { today:'Today', food:'Food', review:'Review', graphs:'Trends', history:'History' };
 function cv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888'; }
 
-function applyLayout(layout) {
+function applyLayout(layout, variant) {
   const b = document.body;
-  b.classList.remove('m', ...MODERN_LAYOUTS.map(l => 'm-' + l));
+  b.classList.remove('m', ...MODERN_LAYOUTS.map(l => 'm-' + l), ...[...b.classList].filter(c => c.startsWith('m-v-')));
   if (layout) b.classList.add('m', 'm-' + layout);
+  if (layout && variant) b.classList.add('m-v-' + variant);
   renderHero();
 }
 
@@ -2074,9 +2835,8 @@ Scoring guide (0–10): 8–10 = steady loss around 0.25–1% of body weight per
 Reply ONLY with JSON, no markdown: {"score":7.5,"headline":"max 5 words, ends with a period","comment":"max 28 words, one specific observation from the data and one concrete tip"}`;
     const resp = await callAI(prompt);
     if (!resp) throw new Error('Empty response');
-    const s = resp.indexOf('{'), e = resp.lastIndexOf('}');
-    const parsed = JSON.parse(resp.slice(s, e+1));
-    const score = Math.round(Math.max(0, Math.min(10, parseFloat(parsed.score))) * 2) / 2;
+    const parsed = parseAIJson(resp);
+    const score = Math.round(Math.max(0, Math.min(10, aiNum(parsed.score))) * 2) / 2;
     if (isNaN(score)) throw new Error('No score in reply');
     state.progressAI = { date: todayStr(), at: Date.now(), score,
       headline: String(parsed.headline || '').slice(0, 60), comment: String(parsed.comment || '').slice(0, 240) };
@@ -2156,50 +2916,182 @@ function resetProgress() {
 // AI CORE
 // ═══════════════════════════════════════════════
 const GROQ_MODEL = 'openai/gpt-oss-120b'; // llama-3.3-70b-versatile was shut down by Groq on 2026-08-16
-async function callAI(prompt) {
+
+// fetch with one automatic retry when the provider says "too many requests" (429)
+async function aiFetch(url, init) {
+  let r = await fetch(url, init);
+  if (r.status === 429) {
+    const wait = Math.min(12, parseFloat(r.headers.get('retry-after')) || 4);
+    aiSetState('limit', Date.now() + wait * 1000);
+    await new Promise(res => setTimeout(res, wait * 1000));
+    r = await fetch(url, init);
+  }
+  return r;
+}
+async function aiError(r, fallback) {
+  let msg = '';
+  try { const e = await r.json(); msg = e.error?.message || e.message || ''; } catch(_) {}
+  if (r.status === 429) { msg = 'Rate limit reached — wait a minute and try again. ' + msg; aiSetState('limit', Date.now() + 60000); }
+  const err = new Error(msg || `${fallback} (HTTP ${r.status})`);
+  if (r.status === 401 || r.status === 403) { err.authProblem = true; err.message = 'Your API key was rejected — check it in Settings. ' + msg; }
+  return err;
+}
+
+// opts: { system, schema (JSON schema → forces exact JSON), maxTokens, effort ('low'|'medium'|'high') }
+async function callAI(prompt, opts = {}) {
+  // Wrapper that drives the AI status light
+  if (state.ai.provider === 'none') return null;
+  aiStatus.busy++; renderAIChip();
+  try {
+    const r = await callAIRaw(prompt, opts);
+    if (aiStatus.state === 'error') aiStatus.state = 'ready';
+    return r;
+  } catch(e) {
+    if (e && e.authProblem) aiSetState('error');
+    throw e;
+  } finally { aiStatus.busy = Math.max(0, aiStatus.busy - 1); renderAIChip(); }
+}
+async function callAIRaw(prompt, opts = {}) {
   const { provider, groqKey, geminiKey, geminiModel, mistralKey, claudeKey } = state.ai;
   if (provider === 'none') return null;
+  const msgs = opts.system ? [{role:'system',content:opts.system},{role:'user',content:prompt}] : [{role:'user',content:prompt}];
   if (provider === 'groq') {
     if (!groqKey) return null;
-    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+groqKey},
-      body: JSON.stringify({ model:GROQ_MODEL, messages:[{role:'user',content:prompt}], max_tokens:2000, temperature:0.3, reasoning_effort:'medium' }) });
-    if (!r.ok) { const e=await r.json(); throw new Error(e.error?.message||'Groq error'); }
-    return (await r.json()).choices?.[0]?.message?.content || null;
+    const body = { model:GROQ_MODEL, messages:msgs, max_tokens: opts.maxTokens || 2000, temperature:0.2, reasoning_effort: opts.effort || 'medium' };
+    if (opts.schema) body.response_format = { type:'json_schema', json_schema:{ name:'result', strict:true, schema:opts.schema } };
+    const send = b => aiFetch('https://api.groq.com/openai/v1/chat/completions', { method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+groqKey}, body: JSON.stringify(b) });
+    let r = await send(body);
+    if (!r.ok && r.status === 400 && opts.schema) { delete body.response_format; r = await send(body); } // schema refused → plain JSON prompt
+    if (!r.ok) throw await aiError(r, 'Groq error');
+    const j = await r.json();
+    const ch = j.choices?.[0];
+    if (!ch?.message?.content && ch?.finish_reason === 'length') throw new Error('The AI ran out of room before answering — try again');
+    return ch?.message?.content || null;
   }
   if (provider === 'gemini') {
     if (!geminiKey) return null;
     const model = (!geminiModel || DEAD_GEMINI_MODELS.includes(geminiModel)) ? DEFAULT_GEMINI_MODEL : geminiModel;
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method:'POST',
-      headers:{'Content-Type':'application/json','x-goog-api-key':geminiKey},
-      // Newer Gemini models "think" before answering, which uses output tokens — leave plenty of room
-      body: JSON.stringify({ contents:[{parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:4000,temperature:0.3} }) });
-    if (!r.ok) { const e=await r.json(); throw new Error(e.error?.message||'Gemini error'); }
-    return (await r.json()).candidates?.[0]?.content?.parts?.[0]?.text || null;
+    const gen = { maxOutputTokens: opts.maxTokens ? Math.max(opts.maxTokens, 4000) : 4000, temperature:0.2 };
+    if (opts.schema) gen.responseMimeType = 'application/json';
+    const body = { contents:[{parts:[{text:prompt}]}], generationConfig:gen };
+    if (opts.system) body.systemInstruction = { parts:[{text:opts.system}] };
+    const r = await aiFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':geminiKey}, body: JSON.stringify(body) });
+    if (!r.ok) throw await aiError(r, 'Gemini error');
+    const parts = (await r.json()).candidates?.[0]?.content?.parts || [];
+    return parts.filter(p => !p.thought).map(p => p.text || '').join('') || null;
   }
   if (provider === 'mistral') {
     if (!mistralKey) return null;
-    const r = await fetch('https://api.mistral.ai/v1/chat/completions', { method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+mistralKey},
-      body: JSON.stringify({ model:'mistral-small-latest', messages:[{role:'user',content:prompt}], max_tokens:1200, temperature:0.3 }) });
-    if (!r.ok) { const e=await r.json(); throw new Error(e.error?.message||'Mistral error'); }
+    const body = { model:'mistral-small-latest', messages:msgs, max_tokens: opts.maxTokens || 1200, temperature:0.2 };
+    if (opts.schema) body.response_format = { type:'json_object' };
+    const r = await aiFetch('https://api.mistral.ai/v1/chat/completions', { method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+mistralKey}, body: JSON.stringify(body) });
+    if (!r.ok) throw await aiError(r, 'Mistral error');
     return (await r.json()).choices?.[0]?.message?.content || null;
   }
   if (provider === 'claude') {
     if (!claudeKey) return null;
-    const r = await fetch('https://api.anthropic.com/v1/messages', { method:'POST',
+    const body = { model:'claude-haiku-4-5-20251001', max_tokens: opts.maxTokens || 1200, messages:[{role:'user',content:prompt}] };
+    if (opts.system) body.system = opts.system;
+    const r = await aiFetch('https://api.anthropic.com/v1/messages', { method:'POST',
       headers:{'Content-Type':'application/json','x-api-key':claudeKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body: JSON.stringify({ model:'claude-haiku-4-5-20251001', max_tokens:1200, messages:[{role:'user',content:prompt}] }) });
-    if (!r.ok) { const e=await r.json(); throw new Error(e.error?.message||'Claude error'); }
-    return (await r.json()).content?.[0]?.text || null;
+      body: JSON.stringify(body) });
+    if (!r.ok) throw await aiError(r, 'Claude error');
+    return (await r.json()).content?.filter(c => c.type === 'text').map(c => c.text).join('') || null;
   }
   return null;
 }
+
+// Pull a JSON object out of any AI reply (code fences, text before/after, trailing commas)
+function parseAIJson(resp) {
+  if (!resp) throw new Error('Empty response');
+  let t = String(resp).replace(/```(?:json)?/gi, '').trim();
+  const s = t.indexOf('{'), e = t.lastIndexOf('}');
+  if (s === -1 || e <= s) throw new Error('No JSON in the AI reply');
+  t = t.slice(s, e + 1);
+  try { return JSON.parse(t); }
+  catch(_) { return JSON.parse(t.replace(/,\s*([}\]])/g, '$1')); }
+}
+// A number from whatever the AI wrote: 165, "165", "~165 kcal", "1,240" → number (or NaN)
+function aiNum(v) {
+  if (typeof v === 'number') return v;
+  if (typeof v !== 'string') return NaN;
+  const m = v.replace(/(\d),(\d{3})/g, '$1$2').replace(',', '.').match(/-?\d+(\.\d+)?/);
+  return m ? parseFloat(m[0]) : NaN;
+}
+const r1 = v => Math.round(v * 10) / 10;
+
+// ═══════════════════════════════════════════════
+// AI: NUTRITION ESTIMATE (shared by Food log, Food preferences)
+// ═══════════════════════════════════════════════
+const NUTRITION_SCHEMA = {
+  type:'object', additionalProperties:false,
+  required:['grams','kcal','protein','carbs','fat','fiber','note'],
+  properties:{
+    grams:{type:'number', description:'total edible weight in grams (ml for drinks)'},
+    kcal:{type:'number'}, protein:{type:'number'}, carbs:{type:'number'}, fat:{type:'number'}, fiber:{type:'number'},
+    note:{type:'string', description:'the amount assumed and the food matched, e.g. "1 tbsp ≈ 12 g chia seeds"'}
+  }
+};
+const NUTRITION_SYSTEM = `You are a precise nutrition calculator. You estimate calories and macronutrients for any food description, in any language, using standard food composition data (USDA FoodData Central and national food tables). Always commit to your best estimate. Never answer 0 kcal for a food that contains energy — only water, plain tea, black coffee, diet soft drinks and salt are ~0.`;
+
+function nutritionPrompt(text, servingHint) {
+  return `Food eaten: "${text}"
+
+Work it out step by step:
+1. AMOUNT → total grams. Use the amount given. ${servingHint}
+   Household measures: 1 teaspoon ≈ 5 ml (seeds 4 g, sugar 4 g, oil 4.5 g, honey 7 g); 1 tablespoon / "spoonful" ≈ 15 ml (chia or other seeds 12 g, oil 13.5 g, butter 14 g, honey 21 g, peanut butter 16 g, flour 8 g); 1 bite of bread, brioche, cake or pastry ≈ 20 g; 1 bite of other food ≈ 15 g; 1 slice of bread ≈ 35 g; 1 slice of cheese ≈ 20 g; 1 handful of nuts ≈ 28 g; 1 cup cooked rice/pasta ≈ 160 g; 1 large egg ≈ 50 g edible (72 kcal). "gr", "g", "grams" are grams.
+2. FOOD → per-100 g values for that exact food and preparation. Cooking: a stated weight is as eaten unless the person says raw/uncooked. Roasting or grilling meat removes water, so per 100 g cooked is higher than raw; "no oil" adds no fat; frying or "with oil" adds fat. Cured, smoked or dried meats are denser in calories and protein than fresh.
+3. MULTIPLY per-100 g values by grams/100 for kcal, protein, carbs, fat and fiber.
+4. CHECK: protein×4 + carbs×4 + fat×9 (+ fiber×2) should be within ~15% of kcal. Fix it if not.
+
+Reference values per 100 g (USDA): chia seeds 486 kcal 16.5p 42c 30.7f 34.4fi | chicken breast grilled 165 kcal 31p 0c 3.6f | egg boiled 155 kcal 13p 1.1c 10.6f | salmon cooked 206 kcal 22p 0c 12f | white rice cooked 130 kcal 2.7p 28c 0.3f 0.4fi | oats dry 389 kcal 17p 66c 7f 10fi | white bread 266 kcal 8.9p 49c 3.3f 2.7fi | pasta cooked 158 kcal 5.8p 31c 0.9f 1.8fi | whole milk 61 kcal 3.2p 4.8c 3.3f | greek yogurt plain nonfat 59 kcal 10p 3.6c 0.4f | olive oil 884 kcal 100f | butter 717 kcal 0.9p 0.1c 81f | apple 52 kcal 0.3p 14c 0.2f 2.4fi | banana 89 kcal 1.1p 23c 0.3f 2.6fi. For anything else use your knowledge of standard tables.
+
+Reply with ONLY a JSON object with these keys (numbers are totals for the whole amount, not per 100 g):
+{"grams": number, "kcal": number, "protein": number, "carbs": number, "fat": number, "fiber": number, "note": "amount assumed + food matched"}`;
+}
+
+// Returns { kcal, protein, carbs, fat, fiber, grams, note, warn }
+async function estimateNutrition(text, servingHint = 'If no amount is given, assume one typical adult serving and say which.') {
+  const ask = async (extra = '', effort = 'medium') => {
+    const resp = await callAI(nutritionPrompt(text, servingHint) + extra,
+      { system: NUTRITION_SYSTEM, schema: NUTRITION_SCHEMA, maxTokens: 4000, effort });
+    const p = parseAIJson(resp);
+    const out = {
+      grams: aiNum(p.grams), kcal: aiNum(p.kcal ?? p.calories ?? p.energy),
+      protein: aiNum(p.protein) || 0, carbs: aiNum(p.carbs ?? p.carbohydrates) || 0,
+      fat: aiNum(p.fat) || 0, fiber: aiNum(p.fiber ?? p.fibre) || 0, note: String(p.note || '').slice(0, 140)
+    };
+    out.macroKcal = out.protein * 4 + out.carbs * 4 + out.fat * 9 + out.fiber * 2;
+    return out;
+  };
+  let n = await ask();
+  // Missing or zero calories although the food has macros → use the macros
+  if ((!isFinite(n.kcal) || n.kcal <= 0) && n.macroKcal > 0) n.kcal = n.macroKcal;
+  // Still nothing → ask once more, harder
+  if (!isFinite(n.kcal) || n.kcal <= 0) {
+    n = await ask(`\n\nYour previous answer gave 0 kcal. That is only correct for water, plain tea, black coffee or diet drinks. Re-estimate "${text}" carefully.`, 'high');
+    if ((!isFinite(n.kcal) || n.kcal <= 0) && n.macroKcal > 0) n.kcal = n.macroKcal;
+  }
+  if (!isFinite(n.kcal) || n.kcal < 0) throw new Error('The AI could not estimate this — add an amount (e.g. "1 tbsp", "50 g") and try again');
+  n.warn = n.kcal > 20 && n.macroKcal > 0 && Math.abs(n.kcal - n.macroKcal) / n.kcal > 0.35
+    ? 'calories and macros don\'t add up — check before saving' : '';
+  n.kcal = Math.round(n.kcal);
+  ['protein','carbs','fat','fiber'].forEach(k => n[k] = r1(n[k]));
+  return n;
+}
+function describeEstimate(n) {
+  const g = isFinite(n.grams) && n.grams > 0 ? `≈ ${Math.round(n.grams)} g · ` : '';
+  return `${g}${n.kcal} kcal · ${n.protein}p ${n.carbs}c ${n.fat}f ${n.fiber}fi${n.note ? ' — ' + n.note : ''}${n.warn ? '\n⚠ ' + n.warn : ''}`;
+}
+
 function showAIStatus(msg) { const e=document.getElementById('ai-status-bar'); e.style.display='block'; e.textContent=msg; }
 function hideAIStatus()    { document.getElementById('ai-status-bar').style.display='none'; }
 function showAIResponse(text) {
   const e=document.getElementById('ai-response-area'); e.style.display='block';
-  e.textContent=text; setTimeout(()=>{e.style.display='none';},8000);
+  e.textContent=text; clearTimeout(showAIResponse._t); showAIResponse._t=setTimeout(()=>{e.style.display='none';},12000);
 }
 
 // ═══════════════════════════════════════════════
@@ -2213,38 +3105,13 @@ async function aiEstimateFood() {
   btn.classList.add('loading'); btn.textContent='…';
   showAIStatus('● AI estimating nutrition…');
   try {
-    const prompt = `Nutrition database. Food logged: "${name}".
-
-Use these USDA FoodData Central reference values per 100g:
-Fruits: apple 52 kcal 0.3p 14c 0.2f | blueberry 57 kcal 0.7p 14c 2.4fi | strawberry 32 kcal 0.7p 8c 2fi | banana 89 kcal 1.1p 23c 2.6fi | grape 69 kcal 0.7p 18c 0.9fi | orange 47 kcal 0.9p 12c 2.4fi
-Protein: chicken breast grilled 165 kcal 31p 0c 3.6f | egg whole boiled 155 kcal 13p 1c 11f [NOTE: per 100g = ~1.7 eggs; 1 large egg = 60g = 86 kcal 7p] | salmon cooked 208 kcal 20p 0c 13f | tuna canned 116 kcal 26p 0c 1f | beef lean 250 kcal 26p 0c 15f
-Carbs: white rice cooked 130 kcal 2.7p 28c 0.4fi | oats dry 389 kcal 17p 66c 10fi | bread white 265 kcal 9p 49c 2.7fi | pasta cooked 131 kcal 5p 25c 1.8fi | potato boiled 87 kcal 1.9p 20c 1.8fi
-Dairy: whole milk 61 kcal/100ml 3.2p 4.8c 3.3f | greek yogurt 59 kcal 10p 3.6c 0.4f | cheddar 402 kcal 25p 1.3c 33f
-Other: olive oil 884 kcal 0p 0c 100f | butter 717 kcal 0.9p 0.1c 81f | broccoli 34 kcal 2.8p 7c 2.6fi | spinach 23 kcal 2.9p 3.6c 2.2fi
-
-RULES:
-1. If quantity given (e.g. "300g", "2 eggs"), calculate for THAT EXACT AMOUNT.
-2. "2 eggs" = 2 × 86 kcal = 172 kcal, 14g protein. Never use per-100g for egg count.
-3. If no quantity, assume a standard single serving.
-4. ALL fields must be separate correct values — carbs must NOT equal kcal.
-
-Reply ONLY with this exact JSON (no markdown, no other text):
-{"kcal":165,"protein":31,"carbs":0,"fat":4,"fiber":0,"note":"100g grilled chicken, USDA"}`;
-
-    const resp = await callAI(prompt);
-    if (!resp) throw new Error('Empty response');
-    // Extract JSON safely
-    const s = resp.indexOf('{'), e = resp.lastIndexOf('}');
-    if (s === -1 || e <= s) throw new Error('No JSON in response');
-    const parsed = JSON.parse(resp.slice(s, e+1));
-    // Validate all fields are distinct numbers (carbs-equals-kcal guard)
-    const setField = (id, val) => { if (typeof val === 'number' && !isNaN(val)) document.getElementById(id).value = val; };
-    setField('food-kcal',    parsed.kcal);
-    setField('food-protein', parsed.protein);
-    setField('food-carbs',   parsed.carbs);
-    setField('food-fat',     parsed.fat);
-    setField('food-fiber',   parsed.fiber);
-    showAIResponse(`${parsed.kcal} kcal · ${parsed.protein}p ${parsed.carbs}c ${parsed.fat}f ${parsed.fiber}fi — ${parsed.note||''}`);
+    const n = await estimateNutrition(name);
+    document.getElementById('food-kcal').value    = n.kcal;
+    document.getElementById('food-protein').value = n.protein;
+    document.getElementById('food-carbs').value   = n.carbs;
+    document.getElementById('food-fat').value     = n.fat;
+    document.getElementById('food-fiber').value   = n.fiber;
+    showAIResponse(describeEstimate(n));
   } catch(e) { showAIResponse('Error: ' + e.message); }
   finally { btn.classList.remove('loading'); btn.textContent='AI'; hideAIStatus(); }
 }
@@ -2258,11 +3125,13 @@ async function aiEstimateExercise() {
   showAIStatus('● AI estimating burn…');
   try {
     const prompt = `Fitness expert. Person weighing ${w}kg did: "${name}". Estimate kcal burned using conservative, research-based values — do NOT overestimate. Key rules: bodyweight exercises like situps/pushups/squats burn very little (situps: ~0.3 kcal each, pushups: ~0.5 kcal each, squats: ~0.35 kcal each); 30 min brisk walk ~120-150 kcal; 30 min jog ~250-300 kcal; 1 hour gym session ~300-400 kcal. When in doubt, estimate on the LOW end. Reply ONLY with JSON: {"kcal":25,"note":"45 situps, light intensity"}`;
-    const resp = await callAI(prompt);
-    if (!resp) throw new Error('Empty response');
-    const parsed = JSON.parse(resp.replace(/```json|```/g,'').trim());
-    if (parsed.kcal) document.getElementById('ex-kcal').value = parsed.kcal;
-    showAIResponse(`Burned ~${parsed.kcal} kcal — ${parsed.note||''}`);
+    const resp = await callAI(prompt, { schema:{ type:'object', additionalProperties:false, required:['kcal','note'],
+      properties:{ kcal:{type:'number'}, note:{type:'string'} } }, maxTokens:3000 });
+    const parsed = parseAIJson(resp);
+    const kcal = Math.round(aiNum(parsed.kcal));
+    if (!isFinite(kcal)) throw new Error('No calorie number in the AI reply');
+    document.getElementById('ex-kcal').value = kcal;
+    showAIResponse(`Burned ~${kcal} kcal — ${parsed.note||''}`);
   } catch(e) { showAIResponse('Error: ' + e.message); }
   finally { btn.classList.remove('loading'); btn.textContent='AI'; hideAIStatus(); }
 }
@@ -2327,14 +3196,13 @@ async function addPref(type) {
   if (state.ai.provider === 'none') { addPrefManual(type); return; }
   showAIStatus('● AI looking up nutrition…');
   try {
-    const prompt = `USDA nutrition database. Food/meal: "${name}". Calculate nutrition for one standard serving using accurate USDA values.
-Reference: chicken breast 100g=165kcal/31g protein; egg=78kcal/6g protein; apple medium=95kcal/0.5g protein; banana=105kcal/1.3g protein; blueberries 100g=57kcal/0.7g protein; cooked rice 100g=130kcal/2.7g protein.
-Reply ONLY with JSON, no markdown: {"kcal":0,"protein":0,"carbs":0,"fat":0,"fiber":0}`;
-    const resp = await callAI(prompt);
-    const parsed = JSON.parse(resp.replace(/\`\`\`json|\`\`\`/g,'').trim());
-    state.food[type].push({ name, kcal:parsed.kcal||0, protein:parsed.protein||0, carbs:parsed.carbs||0, fat:parsed.fat||0, fiber:parsed.fiber||0, id:Date.now() });
+    const n = await estimateNutrition(name, 'If no amount is given, use one typical adult serving and say which.');
+    state.food[type].push({ name, kcal:n.kcal, protein:n.protein, carbs:n.carbs, fat:n.fat, fiber:n.fiber, id:Date.now() });
+    showAIResponse(describeEstimate(n));
   } catch(e) {
+    // Save it anyway, but say so instead of quietly storing 0 kcal
     state.food[type].push({ name, kcal:0, id:Date.now() });
+    showAIResponse(`Saved "${name}" without nutrition — ${e.message}`);
   }
   document.getElementById(inputId).value = '';
   hideAIStatus();
@@ -2865,6 +3733,7 @@ function saveSettings() {
   state.ai.claudeKey  = document.getElementById('claude-key-input').value.trim();
   state.ai.geminiModel= document.getElementById('gemini-model-select').value;
   state.skin = currentSkin;
+  aiStatus.state = 'ready';
   saveState(); updateAIBadge(); closeSettings(); renderProgressCard();
   if (state.ai.provider !== 'none' && state.profile.weight) { setTimeout(fireHomeTip, 400); setTimeout(fireProgressScore, 900); }
 }
@@ -2874,6 +3743,7 @@ function updateAIBadge() {
   const hasKey=(provider==='groq'&&groqKey)||(provider==='gemini'&&geminiKey)||(provider==='mistral'&&mistralKey)||(provider==='claude'&&claudeKey);
   badge.classList.toggle('disconnected', !(provider!=='none'&&hasKey));
   text.textContent = (provider!=='none'&&hasKey) ? provider.charAt(0).toUpperCase()+provider.slice(1) : 'No AI';
+  renderAIChip();
 }
 
 // ═══════════════════════════════════════════════
@@ -2963,6 +3833,7 @@ function switchTab(name) {
   if(document.body.classList.contains('m')) window.scrollTo({top:0});
   if(name==='graphs'){updateGraphs();updateStats();if(state.ai.provider!=='none')firePrognosis();}
   if(name==='history') renderHistory();
+  if(name==='review') renderReviewTab();
 }
 let graphRange=7;
 function setRange(n) {
@@ -3690,6 +4561,15 @@ const THEMES = {
       '--green':'#56633a','--green-dim':'rgba(86,99,58,0.12)','--yellow':'#a87a1c','--yellow-dim':'rgba(195,154,58,0.15)',
       '--violet':'#6f7d4e','--violet-dim':'rgba(111,125,78,0.12)','--red':'#8a1c12','--red-dim':'rgba(138,28,18,0.1)',
       '--text':'#2a1f17','--text-2':'#6b5a48','--text-3':'#a8977c','--radius':'0px','--radius-sm':'0px','body-bg':'none' } },
+  m_encore: { name:'Encore', desc:'Inspired by Spotify · rings', layout:'fitness', variant:'spotify',
+    swatches:['#121212','#1ed760','#f573a0','#509bf5','#ffc864'],
+    story:['#1ed760','#f573a0','#509bf5','#ffc864','#ff6437','#b49bc8'],
+    vars:{ '--bg':'#121212','--surface':'#2a2a2a','--card':'#181818','--card-hi':'#282828',
+      '--border':'rgba(255,255,255,0.08)','--border-hi':'rgba(255,255,255,0.18)',
+      '--cyan':'#1ed760','--cyan-dim':'rgba(30,215,96,0.14)','--cyan-glow':'rgba(30,215,96,0.3)','--on-accent':'#000000',
+      '--green':'#1ed760','--green-dim':'rgba(30,215,96,0.14)','--yellow':'#ffc864','--yellow-dim':'rgba(255,200,100,0.14)',
+      '--violet':'#b49bc8','--violet-dim':'rgba(180,155,200,0.15)','--red':'#f15e6c','--red-dim':'rgba(241,94,108,0.15)',
+      '--text':'#ffffff','--text-2':'#b3b3b3','--text-3':'#6a6a6a','--radius':'12px','--radius-sm':'8px','body-bg':'none' } },
   m_parametric: { name:'Parametric', desc:'Inspired by Zaha Hadid', layout:'hadid',
     swatches:['#0d0e10','#17181b','#ecebe7','#a3a29c','#9be3c9'],
     vars:{ '--bg':'#0d0e10','--surface':'#1b1c20','--card':'#141518','--card-hi':'#1d1e22',
@@ -4262,7 +5142,8 @@ function applyTheme(name) {
     css += `body { background-image: none; }\n`;
   }
   document.getElementById('theme-override').textContent = css;
-  applyLayout(t.layout || null);
+  applyLayout(t.layout || null, t.variant || null);
+  if (document.getElementById('tab-review')?.classList.contains('active')) renderReviewTab();
   if (document.getElementById('tab-graphs')?.classList.contains('active')) setTimeout(() => { updateGraphs(); }, 30);
   // Update mobile status bar colour to match skin bg
   if (window._patchThemeColor) _patchThemeColor(t.vars['--bg'] || '#080b12');
@@ -4275,7 +5156,7 @@ function buildSkinGrid() {
   const grid = document.getElementById('skin-grid');
 
   const GROUPS = {
-    modern:    { label: 'Modern UI · full redesign', keys: ['m_fitness','m_health','m_bold','m_prairie','m_parametric'] },
+    modern:    { label: 'Modern UI · full redesign', keys: ['m_fitness','m_encore','m_health','m_bold','m_prairie','m_parametric'] },
     default:   { label: 'Default',    keys: ['dark','light'] },
     misc:      { label: 'Misc',       keys: ['apple','arctic','bauhaus','cherry','neon','nordic','oceanside','pastel','pastoral','sunset'].filter(k=>THEMES[k]) },
     cinematic: { label: 'Cinematic',  keys: ['amelie','deathstar','eastwood','forman','godfather','jeunet','kurosawa','odyssey','onering','spielberg','tarkovsky','tarantino','tatooine','wes'].filter(k=>THEMES[k]) },
@@ -4389,9 +5270,14 @@ Calculate: for each ingredient, multiply (quantity_in_grams_or_ml ÷ 100) × per
 Reply ONLY with JSON, no markdown:
 {"total_kcal":0,"total_protein":0,"total_carbs":0,"total_fat":0,"total_fiber":0,"tip":"one sentence to increase protein or lower calories"}`;
 
-    const resp = await callAI(prompt);
-    if (!resp) throw new Error('No response');
-    const parsed = JSON.parse(resp.replace(/\`\`\`json|\`\`\`/g,'').trim());
+    const resp = await callAI(prompt, { schema:{ type:'object', additionalProperties:false,
+      required:['total_kcal','total_protein','total_carbs','total_fat','total_fiber','tip'],
+      properties:{ total_kcal:{type:'number'}, total_protein:{type:'number'}, total_carbs:{type:'number'},
+        total_fat:{type:'number'}, total_fiber:{type:'number'}, tip:{type:'string'} } }, maxTokens:4000 });
+    const raw = parseAIJson(resp);
+    const parsed = { total_kcal:aiNum(raw.total_kcal)||0, total_protein:aiNum(raw.total_protein)||0, total_carbs:aiNum(raw.total_carbs)||0,
+      total_fat:aiNum(raw.total_fat)||0, total_fiber:aiNum(raw.total_fiber)||0, tip:raw.tip };
+    if (!parsed.total_kcal) throw new Error('The AI returned no calories — check the amounts and try again');
 
     const kcal    = Math.round((parsed.total_kcal    || 0) * ratio);
     const protein = Math.round((parsed.total_protein || 0) * ratio);
@@ -4713,6 +5599,7 @@ function applyCloudData(data) {
     if (window.DEAD_GEMINI_MODELS && window.DEAD_GEMINI_MODELS.includes(s.ai.geminiModel)) s.ai.geminiModel = window.DEFAULT_GEMINI_MODEL;
   }
   if (data.food)       s.food       = Object.assign({love:[],hate:[],goto:[]}, data.food);
+  if (data.reviewAI)   s.reviewAI   = Object.assign({}, data.reviewAI, s.reviewAI || {});
   const today = window.todayStr ? window.todayStr() : new Date().toISOString().slice(0,10);
   if ((data.resetAt || 0) > (s.resetAt || 0)) {
     // Progress was reset on another device — clear this device's stale log too
@@ -4761,6 +5648,7 @@ async function cloudSave(uid, force = false) {
       // API keys are NOT uploaded — they stay on this device only
       ai:         { provider: s.ai?.provider || 'none', geminiModel: s.ai?.geminiModel || '' },
       food:       s.food       || {love:[],hate:[],goto:[]},
+      reviewAI:   s.reviewAI   || {},
       resetAt:    s.resetAt    || 0,
       _savedAt:   Date.now()
     });
